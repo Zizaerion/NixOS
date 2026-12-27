@@ -22,9 +22,6 @@
     ### i2c ###
     ###########
     hardware.i2c.enable = true;
-    environment.systemPackages = with pkgs; [
-	ddcutil
-    ];
 
     ######################
     ### Network Config ###
@@ -45,9 +42,6 @@
     ###################
     ### Openlinkhub ###
     ###################
-    environment.systemPackages = with pkgs; [
-	openlinkhub
-    ];
 
     # Allow access to Corsair USB devices
     services.udev.extraRules = ''
@@ -67,12 +61,21 @@
 	};
     };
 
-    #########################################
-    ### ArgyllCMS for Display Calibration ###
-    #########################################
+    ##############################################
+    ### Other Packages Needed for Installation ###
+    ##############################################
     environment.systemPackages = with pkgs; [
+	# Argyllcms for display calibration
 	argyllcms
+
+	# Openrgb
 	openrgb-with-all-plugins
+
+	# OpenLinkHub
+	openlinkhub
+
+	# i2c
+	ddcutil
     ];
 
     ###################################
