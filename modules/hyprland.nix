@@ -40,6 +40,7 @@
     environment.systemPackages = with pkgs; [
 	hyprpaper
 	hyprpolkitagent
+	rose-pine-hyprcursor
 	rofi
 	rofi-calc
 	swaynotificationcenter
