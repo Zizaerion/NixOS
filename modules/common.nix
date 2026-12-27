@@ -5,8 +5,9 @@
 { config, lib, pkgs, ... }:
 
 {
-  #############################################################
-  ### Nix Generation Housekeeping & Nix Store Deduplication ###  #############################################################
+  ##################################################
+  ### Nix Housekeeping & Nix Store Deduplication ###  
+  ##################################################
   nix.gc = {
 	automatic = true;
 	dates = "weekly";
@@ -17,6 +18,19 @@
 	automatic = true;
 	dates = [ "weekly" ];
   };
+
+  system.autoUpgrade = {
+    enable = true;
+    operation = "boot";
+    allowReboot = false;
+    dates = "weekly";
+    channel = "https://channels.nixos.org/nixos-26.11";
+  };
+
+  systemd.services.nixos-upgrade.postStart = ''
+  if [ "$(readlink /run/booted-system/kernel)" != "$(readlink /nix/var/nix/profiles/system/kernel)" ]; then echo "Reboot required: kernel updated"
+  fi
+  '';
 
   ###########################################
   ### Systemd Initrd & GPT Auto-Discovery ###
@@ -182,6 +196,9 @@
     vim-language-server
     nixd
     nixfmt
+
+    # Ledger Live
+    ledger-live-desktop
   ];
 
   #############
@@ -249,5 +266,10 @@
   ### SMART Disk Health Monitoring ###
   ####################################
   services.smartd.enable = true;
+
+  ##################################
+  ### LedgerHQ udev rules enable ###
+  ##################################
+  hardware.ledger.enable = true;
 
 }
