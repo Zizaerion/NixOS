@@ -144,16 +144,34 @@
   ### Common Packages and Utilities ###
   #####################################
   environment.systemPackages = with pkgs; [
+  
+    # Git programs
     git
-    exfatprogs
-    btop
-    fastfetch
-    stow
-    nvtopPackages.full
     gh
+
+    # sound
+    pavucontrol
+
+    # filesystems / files
+    exfatprogs
     xdg-utils
     xdg-user-dirs
-    pavucontrol
+    stow
+    
+    # System info utilities
+    btop
+    fastfetch
+    lm_sensors
+    usbutils
+
+    # GPU / Graphics utilities
+    drm_info
+    edid-decode
+    vulkan-tools
+    mesa-demos
+    nvtopPackages.full
+
+    #terminals
     kitty
     
     # For Neovim LSPs
