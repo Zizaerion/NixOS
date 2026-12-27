@@ -21,6 +21,12 @@
     ##############
     programs.waybar.enable = true;
 
+    systemd.user.services.waybar = {
+	serviceConfig.Environment = [
+	    "PATH=/run/current-system/sw/bin:/run/wrappers/bin"
+	];
+    };
+
     ############
     ### UWSM ###
     ############
@@ -44,5 +50,6 @@
 	rofi
 	rofi-calc
 	swaynotificationcenter
+	wttrbar
     ];
 }
