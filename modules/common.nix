@@ -156,6 +156,14 @@
     pavucontrol
     kitty
     
+    # For Neovim LSPs
+    lua-language-server
+    pyright
+    clang-tools
+    vscode-langservers-extracted
+    vim-language-server
+    nixd
+    nixfmt
   ];
 
   #############
@@ -207,9 +215,8 @@
     config = {
 	hwaccel = true;
 	libseat = false;
-	useXkbConfig = true;
     };
-    extraOptions = "--grab-session-prev= --grab-session-next=";
+    extraOptions = "--no-session-control";
   };
 
   #########################
