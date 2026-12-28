@@ -38,6 +38,48 @@
 	server.port = 6743;
     };
 
+    
+    # 1. Oneshot service & timer to START openrgb (Day profile)
+    systemd.services.openrgb-day = {
+	description = "Start OpenRGB service for day profile";
+	serviceConfig = {
+	Type = "oneshot";
+	ExecStart = "${pkgs.systemd}/bin/systemctl start openrgb.service";
+	};
+    };
+
+    systemd.timers.openrgb-day = {
+	description = "Timer to start OpenRGB day profile";
+	wantedBy = [ "timers.target" ];
+	timerConfig = {
+	OnCalendar = "*-*-* 05:30:00";
+	Persistent = true; # Runs on next boot if the machine was off at 7:00 AM
+	};
+    };
+
+    # 2. Oneshot service & timer to STOP openrgb (Night profile on exit)
+    systemd.services.openrgb-night = {
+    description = "Stop OpenRGB service and apply night profile";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = [
+        # 1. Stop the running daemon so local hardware handles are released
+        "${pkgs.systemd}/bin/systemctl stop openrgb.service"
+        # 2. Apply the Night profile directly (connects to OpenLinkHub on 6743 + local devices)
+        "${pkgs.openrgb}/bin/openrgb --client 127.0.0.1:6743 --profile Night"
+	    ];
+	};
+    };
+
+    systemd.timers.openrgb-night = {
+	description = "Timer to stop OpenRGB night profile";
+	wantedBy = [ "timers.target" ];
+	timerConfig = {
+	OnCalendar = "*-*-* 21:00:00";
+	Persistent = false; # Don't immediately kill it on boot if you missed 9:00 PM
+	};
+    };
+    
 
     ###################
     ### Openlinkhub ###
@@ -52,14 +94,56 @@
 	description = "Openlinkhub Corsair RGB and Fan Manager";
 	wantedBy = [ "multi-user.target" ];
 	after = [ "network.target" ];
-	serviceConfig = {
-	    ExecStart = "${pkgs.openlinkhub}/bin/Openlinkhub";
-	    StateDirectory = "openlinkhub";
-	    WorkingDirectory = "/var/lib/openlinkhub";
-	    Restart = "on-failure";
-	    User = "root";
+
+      preStart = ''
+	cd /var/lib/openlinkhub
+
+	# Symlink read-only assets/folders from the Nix store
+	for item in ${pkgs.openlinkhub}/opt/OpenLinkHub/*; do
+	name=$(basename "$item")
+	    case "$name" in
+	    config.json|database|logs)
+	    continue
+	    ;;
+        *)
+          if [ ! -e "$name" ]; then
+            ln -s "$item" "$name"
+          fi
+          ;;
+	esac
+	done
+
+	# Copy config.json once as a writable file
+	if [ ! -f config.json ] && [ -f ${pkgs.openlinkhub}/opt/OpenLinkHub/config.json ]; then
+	    cp ${pkgs.openlinkhub}/opt/OpenLinkHub/config.json config.json
+	    chmod 644 config.json
+	fi
+
+	# Copy database once as a writable directory (replacing any symlink)
+	if [ -L database ]; then
+	    rm database
+	fi
+	if [ ! -d database ] && [ -d ${pkgs.openlinkhub}/opt/OpenLinkHub/database ]; then
+	    cp -r ${pkgs.openlinkhub}/opt/OpenLinkHub/database database
+	    chmod -R u+rwX database
+	fi
+
+	# Ensure logs is a writable directory
+	if [ -L logs ]; then
+	    rm logs
+	fi
+	mkdir -p logs
+    '';
+    
+    serviceConfig = {
+	ExecStart = "${pkgs.openlinkhub}/bin/OpenLinkHub";
+	StateDirectory = "openlinkhub";
+	WorkingDirectory = "/var/lib/openlinkhub";
+	Restart = "on-failure";
+	User = "root";
 	};
     };
+ 
 
     ##############################################
     ### Other Packages Needed for Installation ###
