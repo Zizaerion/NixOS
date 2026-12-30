@@ -30,7 +30,7 @@
 	    "defaults"
 	    "noatime"
 	    "nofail"
-	];
+	    ];
     };
 
     fileSystems."/mnt/slow-games-extended" = {
@@ -40,7 +40,7 @@
 	    "defaults"
 	    "noatime"
 	    "nofail"
-	];
+	    ];
     };
 
     # This option defines the first version of NixOS you have installed on this particular machine,
