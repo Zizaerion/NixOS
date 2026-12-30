@@ -12,6 +12,7 @@
 	./misc.nix
 	./terminal.nix
 	./git.nix
+	./discord.nix
     ];
 
 }

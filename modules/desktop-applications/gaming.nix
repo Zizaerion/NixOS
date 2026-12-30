@@ -23,9 +23,6 @@
 	# Retroarch
 	retroarch-full
 
-	# Discord
-	discord
-
 	# Heroic Launcher
 	heroic
     ];
