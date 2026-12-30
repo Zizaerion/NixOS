@@ -2,9 +2,18 @@
 ### Hyprland NixOS config ###
 #############################
 
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
+
+    # import rofi and waybar
+    imports = [
+	./kmscon.nix
+	../desktop-applications/rofi.nix
+	../desktop-applications/waybar.nix
+    ];
+
+
     #################################
     ### Hyprland & Hypr Ecosystem ###
     #################################
@@ -16,21 +25,6 @@
     programs.hyprlock.enable = true;
     services.hypridle.enable = true;
 
-    ##############
-    ### Waybar ###
-    ##############
-    programs.waybar.enable = true;
-
-    systemd.user.services.waybar = {
-	serviceConfig.Environment = [
-	    "PATH=/run/current-system/sw/bin:/run/wrappers/bin"
-	];
-    };
-
-    ############
-    ### UWSM ###
-    ############
-    programs.uwsm.enable = true;
 
     ##########################
     ### XDG Desktop Portal ###
@@ -47,9 +41,7 @@
 	hyprpaper
 	hyprpolkitagent
 	rose-pine-hyprcursor
-	rofi
-	rofi-calc
 	swaynotificationcenter
-	wttrbar
     ];
+
 }

@@ -199,6 +199,10 @@
 
     # Ledger Live
     ledger-live-desktop
+
+    # Add RSS Reader
+    fluent-reader
+
   ];
 
   #############

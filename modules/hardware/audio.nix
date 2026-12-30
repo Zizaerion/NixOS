@@ -2,7 +2,7 @@
 ### Audio Config ###
 ####################
 
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
     ##############################
@@ -15,4 +15,8 @@
 	pulse.enable = true;
 	wireplumber.enable = true;
     };
+
+    environment.systemPackages = with pkgs; [
+	pavucontrol
+    ];
 }
