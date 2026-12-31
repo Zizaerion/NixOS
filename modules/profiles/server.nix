@@ -2,7 +2,7 @@
 ### Aggregation Module for Servers ###
 ######################################
 
-{ ... }:
+{ pkgs, ... }:
 
 {
 
@@ -12,5 +12,8 @@
 	../desktop-environments/kmscon.nix
 	../services/ssh.nix
     ];
+
+    # Make default kernel LTS
+    boot.kernelPackages = pkgs.linuxPackages;
 
 }

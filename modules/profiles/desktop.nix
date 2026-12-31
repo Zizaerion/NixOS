@@ -15,4 +15,7 @@
 	../hardware/gpu-tools.nix
     ];
 
+    # Enable LTS kernel specialisation
+    custom.kernel.enableLtsSpecialisation = true;
+
 }
