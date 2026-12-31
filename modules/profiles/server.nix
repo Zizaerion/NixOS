@@ -16,4 +16,7 @@
     # Make default kernel LTS
     boot.kernelPackages = pkgs.linuxPackages;
 
+    # Make all servers get the terminfo for all terminals
+    environment.enableAllTerminfo = true;
+
 }
