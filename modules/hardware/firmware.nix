@@ -17,6 +17,6 @@
     #################################
     ### Enable all firmware files ###
     #################################
-    hardware.enableAllFirmware = true;
+    hardware.enableRedistributableFirmware = true;
 
 }

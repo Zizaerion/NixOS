@@ -13,6 +13,7 @@
 	../../modules/hardware/rgb.nix
 	../../modules/desktop-environments/hyprland.nix
 	../../modules/desktop-applications/gaming.nix
+	../../modules/hardware/display-tools.nix
     ];
 
     ######################
