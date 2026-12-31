@@ -44,9 +44,10 @@
 	    intel-compute-runtime
 	    ];
 	};
+
+	# Include the thermald daemon as it only works with intel hardware. 
+	services.thermald.enable = lib.mkDefault true; # Optional override on systems without intel cpus that have gpus
     };
     
-    # Include the thermald daemon as it only works with intel hardware. 
-    services.thermald.enable = lib.mkDefault true; # Optional override on systems without intel cpus that have gpus
 }
 
