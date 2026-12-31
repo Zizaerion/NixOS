@@ -2,14 +2,14 @@
 ### Common Networking Settings ###
 ##################################
 
-{ ... }:
+{ lib, ... }:
 
 {
 
     networking = {
 	useNetworkd = true;
 	networkmanager.enable = false;
-	wireless.iwd.enable = true;
+	wireless.iwd.enable = lib.mkDefault false;
 	firewall.enable = false;
 	nftables.enable = true;
     };

@@ -8,8 +8,11 @@
 
     imports = [
 	../core/common-core-config.nix
+	../core/fonts.nix
 	../desktop-applications/common-desktop-applications.nix
 	../hardware/common-hardware-config.nix
+	../hardware/audio.nix
+	../hardware/gpu-tools.nix
     ];
 
 }

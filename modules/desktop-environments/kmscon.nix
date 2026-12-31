@@ -2,17 +2,18 @@
 ### Kmscon Config ###
 #####################
 
-{ ... }:
+{ lib, ... }:
 
 {
 
     services.kmscon = {
 	enable = true;
 	config = {
-	    hwaccel = true;
-	    libseat = false;
+	    hwaccel = lib.mkDefault true;
+	    libseat = lib.mkDefault false;
+	    dpms-timeout = lib.mkDefault 300; # 5 minutes (use 0 to disable)
 	};
-	extraOptions = "--no-session-control";
+	extraOptions = lib.mkDefault "--no-session-control";
     };
 
 }

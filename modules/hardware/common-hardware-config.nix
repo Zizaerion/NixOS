@@ -7,9 +7,7 @@
 {
 
     imports = [
-	./audio.nix
 	./firmware.nix
-	./gpu-tools.nix
 	./power-management.nix
 	./disks.nix
     ];

@@ -17,8 +17,15 @@
     };
     
     # Point the OpenRGB daemon itself at your user's config/profiles direcotry
-    systemd.services.openrgb.serviceConfig.ExecStart = lib.mkForce "${pkgs.openrgb-with-all-plugins}/bin/openrgb --server --server-port 6742 --config /home/nathan/.config/OpenRGB";
-
+    systemd.services.openrgb = {
+	after = [ "openlinkhub.service" ];
+	wants = [ "openlinkhub.service" ];
+	partOf = [ "openlinkhub.service" ];
+	serviceConfig = {
+	    ExecStartPre = "${pkgs.coreutils}/bin/sleep 2";
+	    ExecStart = lib.mkForce "${pkgs.openrgb-with-all-plugins}/bin/openrgb --server --server-port 6742 --config /home/nathan/.config/OpenRGB";
+	};
+    };
     # 1. Oneshot service & timer to START openrgb (Day profile)
     systemd.services.openrgb-day = {
 	description = "Switch OpenRGB to Day profile (all devices synched)";
@@ -33,7 +40,7 @@
 	wantedBy = [ "timers.target" ];
 	timerConfig = {
 	OnCalendar = "*-*-* 05:30:00";
-	Persistent = true; # Runs on next boot if the machine was off at 7:00 AM
+	Persistent = true; # Runs on next boot if the machine was off at 5:30 AM
 	};
     };
 
@@ -131,17 +138,11 @@
     ### Other Packages Needed for Installation ###
     ##############################################
     environment.systemPackages = with pkgs; [
-	# Argyllcms for display calibration
-	argyllcms
-
 	# Openrgb
 	openrgb-with-all-plugins
 
 	# OpenLinkHub
 	openlinkhub
-
-	# i2c
-	ddcutil
     ];
 
 }

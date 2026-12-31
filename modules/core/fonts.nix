@@ -12,9 +12,6 @@
     
 	packages = with pkgs; [
 	    noto-fonts
-	    noto-fonts-color-emoji
-	    noto-fonts-cjk-sans
-	    liberation_ttf
 	    inter
 
 	    # Nerd fonts

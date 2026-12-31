@@ -17,7 +17,6 @@
 	./timezone.nix
 	./users.nix
 	./zram.nix
-	./fonts.nix
     ];
 
 }
