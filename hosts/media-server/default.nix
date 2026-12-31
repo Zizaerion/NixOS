@@ -55,6 +55,12 @@
 	    "nofail"
 	];
     };
+
+    # Ensuring Jellyfin doesn't start until after the drives it needs are mounted.
+    systemd.services.jellyfin.unitConfig.RequiredMountsFor = [
+	"/mnt/Jellyfin-Media"
+	"/mnt/Jellyfin-Media-cont"
+    ]; 
     
     # Initial system state version. Don't change unless directed to by NixOS guidance when upgrading releaes versions
     system.stateVersion = "26.11";
