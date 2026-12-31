@@ -10,7 +10,7 @@
 	./hardware-configuration.nix
 	../../modules/profiles/server.nix
 	../../modules/hardware/intel.nix
-	../../services/jellyfin.nix
+	../../modules/services/jellyfin.nix
 	../../modules/services/nfs-server.nix
 	../../modules/desktop-applications/git.nix
     ];
