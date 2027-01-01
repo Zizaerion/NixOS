@@ -12,6 +12,7 @@
 	../desktop-environments/kmscon.nix
 	../services/ssh.nix
 	../desktop-applications/git.nix
+	../desktop-applications/cli-utilities.nix
     ];
 
     # Make default kernel LTS

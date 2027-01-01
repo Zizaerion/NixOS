@@ -12,6 +12,12 @@
 	xdg-utils
 	xdg-user-dirs
 	stow
+	unzip
+	lsof
+	tree
+	ripgrep
+	zip
+	dig
 
 	# System Info Utilities
 	btop
