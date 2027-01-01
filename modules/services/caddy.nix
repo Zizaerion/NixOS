@@ -48,7 +48,6 @@
 
 	"pihole.internal".extraConfig = ''
 	    tls internal
-	    redir / /admin 308
 	    reverse_proxy localhost:8080
 	'';
 
