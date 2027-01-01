@@ -23,6 +23,10 @@
     hardware.graphics.enable = true;
     boot.initrd.kernelModules = [ "vc4" "v3d" ];
 
+    # Disable the smartd service since SD cards don't have support for it
+    services.smartd.enable = false;
+
+
     system.stateVersion = "26.11";
 
 }
