@@ -2,7 +2,7 @@
 ### Pi-hole Server Config ###
 #############################
 
-{ ... }:
+{ lib, ... }:
 
 {
   
@@ -35,7 +35,7 @@
 	    };
 
 	    webserver = {
-		domain = "pihole.internal";	
+		domain = lib.mkForce "pihole.internal";	
 	    };
 	};
     };
