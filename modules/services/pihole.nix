@@ -20,8 +20,22 @@
 	settings = {
 	    dns = {
 	    upstreams = [ "127.0.0.1#5335" ];
+	    hosts = [
+		"192.168.2.161 pihole.internal"
+		"192.168.2.161 cert.internal"
+		"192.168.2.161 jellyfin.internal"
+		"192.168.2.161 jellyfin-media.internal"
+		"192.168.2.161 router-openwrt.internal"
+		"192.168.2.161 switch-openwrt.internal"
+		"192.168.2.161 proxmox.internal"
+		"192.168.2.161 zabbix.internal"
+	    ];
 	    # Adjust to match your LAN interface / listening mode
 	    listeningMode = "LOCAL";
+	    };
+
+	    webserver = {
+		domain = "pihole.internal";	
 	    };
 	};
     };

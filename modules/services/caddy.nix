@@ -85,6 +85,7 @@
     services.firewalld.zones.home.ports = [
 	{ port = 80; protocol = "tcp"; }
 	{ port = 443; protocol = "tcp"; }
+	{ port = 443; protocol = "udp"; }
     ];
 
 }
