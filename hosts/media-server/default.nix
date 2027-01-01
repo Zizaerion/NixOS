@@ -12,7 +12,6 @@
 	../../modules/hardware/intel.nix
 	../../modules/services/jellyfin.nix
 	../../modules/services/nfs-server.nix
-	../../modules/desktop-applications/git.nix
     ];
 
     # Set the hostname
