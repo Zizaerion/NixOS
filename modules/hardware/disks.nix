@@ -2,11 +2,11 @@
 ### Hard Disc Tools & Utilities ###
 ###################################
 
-{ ... }:
+{ lib, ... }:
 
 {
 
     # Enable SMART Disk Health Monitoring
-    services.smartd.enable = true;
+    services.smartd.enable = lib.mkDefault true;
 
 }
