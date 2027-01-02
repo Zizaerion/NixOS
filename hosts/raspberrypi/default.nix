@@ -7,7 +7,6 @@
 {
 
     imports = [
-	./hardware-configuration.nix
 	../../modules/profiles/server.nix
 	../../modules/services/unbound.nix
 	../../modules/services/pihole.nix

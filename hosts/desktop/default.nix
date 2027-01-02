@@ -7,7 +7,6 @@
 {
 
     imports = [
-	./hardware-configuration.nix
 	../../modules/profiles/desktop.nix
 	../../modules/hardware/amd.nix
 	../../modules/hardware/rgb.nix

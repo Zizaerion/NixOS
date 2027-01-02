@@ -7,7 +7,6 @@
 {
 
     imports = [
-	./hardware-configuration.nix
 	../../modules/profiles/server.nix
 	../../modules/hardware/intel.nix
 	../../modules/services/jellyfin.nix
