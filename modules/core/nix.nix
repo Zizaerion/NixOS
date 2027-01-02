@@ -32,7 +32,7 @@
     # Systemd service to prepare the system for auto upgrades and rebuilds
     systemd.services.nixos-upgrade = { 
 	after = [ "network-online.target" ];
-	wants = [ " network-online.target" ];
+	wants = [ "network-online.target" ];
 	path = [ pkgs.git ];
 	preStart = ''
 	    REPO="/etc/nixos/NixOS"
